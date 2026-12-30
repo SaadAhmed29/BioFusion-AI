@@ -3,6 +3,10 @@
 {% block title %}Results | {{ block.super }}{% endblock %}
 
 {% block content %}
+{% if results.error %}
+<div class="alert alert-danger">{{ results.error }}</div>
+<a href="{% url 'diagnosis_view' %}" class="btn btn-primary">Back to the form</a>
+{% else %}
 <div id="report-content">
     <div class="row justify-content-center">
         <div class="col-lg-10">
@@ -148,6 +152,7 @@
     }
 </script>
 
+{% endif %}
 {% endblock %}
 
 {% block styles %}

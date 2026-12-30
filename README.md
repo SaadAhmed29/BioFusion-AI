@@ -2,6 +2,28 @@
 
 ### A Multi-Modal Breast Cancer Detection System
 
+> **Read first.** This is a student project, not a medical device. The clinical history used for
+> training is synthetic, and each mammogram was paired with an ultrasound image of another patient
+> by its position in a folder. The reported scores therefore do not show how the system would
+> perform on real patients. In the saved model, the synthetic clinical features carry 55% of the
+> feature importance.
+
+## Run the web app
+
+Python 3.12 is recommended. The saved models only load with scikit-learn 1.6.0.
+
+```bash
+pip install -r webapp/requirements.txt
+cd webapp
+export DJANGO_DEBUG=1          # Windows: set DJANGO_DEBUG=1
+python manage.py migrate
+python manage.py runserver
+```
+
+Both images are required. Outside debug mode, set `DJANGO_SECRET_KEY` and `DJANGO_ALLOWED_HOSTS`.
+
+Tests: `python manage.py test prediction` in `webapp/`.
+
 ## 🎯 Overview
 
 **BioFusion-AI** is a state-of-the-art hybrid artificial intelligence system that revolutionizes breast cancer diagnosis by intelligently fusing multiple data modalities: mammograms, ultrasound images, and structured clinical history. By combining visual and non-visual data in a unified pipeline, our system delivers enhanced diagnostic accuracy and reliability to support clinical decision-making.

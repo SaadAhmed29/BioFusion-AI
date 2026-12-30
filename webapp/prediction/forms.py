@@ -4,12 +4,12 @@ class MedicalDiagnosisForm(forms.Form):
     # Image upload fields at the top
     mammogram = forms.ImageField(
         label="Mammogram Image",
-        required=False,
+        required=True,
         widget=forms.ClearableFileInput(attrs={'class': 'form-control'})
     )
     ultrasound = forms.ImageField(
         label="Ultrasound Image",
-        required=False,
+        required=True,
         widget=forms.ClearableFileInput(attrs={'class': 'form-control'})
     )
 
